@@ -2,24 +2,18 @@ import torch
 import torch.nn as nn
 from sklearn.metrics.pairwise import cosine_similarity
 import numpy as np
-
 sentences = [
     "king queen man woman",
     "computer laptop keyboard technology",
     "king is a powerful man",
     "woman is a queen"
 ]
-
 words = set()
-
 for sentence in sentences:
     for word in sentence.lower().split():
         words.add(word)
-
 word_to_id = {word: i for i, word in enumerate(words)}
-
 embedding = nn.Embedding(len(word_to_id), 50)
-
 def find_similar_words(target_word, top_n=5):
     target_vector = embedding.weight[word_to_id[target_word]]
 
@@ -41,10 +35,8 @@ def find_similar_words(target_word, top_n=5):
 
 print("5 similar words to king:")
 print(find_similar_words("king"))
-
 print("\n5 similar words to computer:")
 print(find_similar_words("computer"))
-
 king = embedding.weight[word_to_id["king"]]
 man = embedding.weight[word_to_id["man"]]
 woman = embedding.weight[word_to_id["woman"]]
