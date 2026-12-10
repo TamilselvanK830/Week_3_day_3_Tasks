@@ -4,7 +4,7 @@ from sklearn.metrics.pairwise import cosine_similarity
 import numpy as np
 sentences = [
     "king queen man woman",
-    "computer laptop keyboard technology",
+    "computers laptop keyboard technology",
     "king is a powerful man",
     "woman is a queen"
 ]
